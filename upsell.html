@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unlock Your Complete Voice Transformation - Special Offer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg-primary: #0B3D2E;
+        --accent-gold: #ffc403;
+        --text-white: #FFFFFF;
+        --text-light: rgba(255, 255, 255, 0.9);
+        --shadow: 0 4px 20px rgba(255, 196, 3, 0.2);
+        --shadow-hover: 0 8px 30px rgba(255, 196, 3, 0.3);
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-primary);
+        color: var(--text-white);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        padding: 20px 0;
+        background: linear-gradient(135deg, var(--bg-primary) 0%, rgba(11, 61, 46, 0.95) 100%);
+      }
+
+      .logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: var(--accent-gold);
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .logo img {
+        height: 120px;
+        width: auto;
+        filter: brightness(0) saturate(100%) invert(95%) sepia(94%) saturate(4441%) hue-rotate(354deg) brightness(102%) contrast(101%);
+      }
+
+      /* Main Content */
+      .upsell-container {
+        min-height: calc(100vh - 200px);
+        display: flex;
+        align-items: center;
+        padding: 60px 0;
+      }
+
+      .upsell-content {
+        width: 100%;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 25px;
+        padding: 60px 40px;
+        border: 1px solid rgba(255, 196, 3, 0.2);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(10px);
+      }
+
+      .upsell-headline {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.2rem, 4vw, 3.5rem);
+        font-weight: 700;
+        color: var(--accent-gold);
+        margin-bottom: 30px;
+        line-height: 1.2;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .welcome-message {
+        font-size: 1.2rem;
+        color: var(--text-light);
+        margin-bottom: 40px;
+        font-weight: 500;
+      }
+
+      .product-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+        margin-bottom: 50px;
+      }
+
+      .product-image {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, 
+          rgba(255, 196, 3, 0.2) 0%, 
+          rgba(255, 196, 3, 0.1) 50%, 
+          rgba(255, 196, 3, 0.2) 100%);
+        border-radius: 20px;
+        border: 2px solid rgba(255, 196, 3, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .product-image::before {
+        content: '🎤';
+        font-size: 4rem;
+        opacity: 0.6;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .product-image::after {
+        content: 'Voice Mastery Complete Course';
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        color: var(--accent-gold);
+        font-weight: 600;
+      }
+
+      .product-details {
+        text-align: left;
+      }
+
+      .product-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        color: var(--accent-gold);
+        margin-bottom: 20px;
+        font-weight: 600;
+      }
+
+      .product-description {
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+        line-height: 1.7;
+      }
+
+      .features-list {
+        list-style: none;
+        margin-bottom: 30px;
+      }
+
+      .features-list li {
+        padding: 8px 0;
+        display: flex;
+        align-items: center;
+        font-size: 1rem;
+      }
+
+      .features-list li::before {
+        content: '✅';
+        margin-right: 12px;
+        font-size: 1.1rem;
+      }
+
+      .price-section {
+        background: rgba(255, 196, 3, 0.1);
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 40px;
+        border: 1px solid rgba(255, 196, 3, 0.3);
+      }
+
+      .price-label {
+        font-size: 1rem;
+        color: var(--text-light);
+        margin-bottom: 10px;
+      }
+
+      .price {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--accent-gold);
+        margin-bottom: 10px;
+      }
+
+      .price-note {
+        font-size: 0.9rem;
+        color: var(--text-light);
+        font-style: italic;
+      }
+
+      .cta-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .primary-cta {
+        background: var(--accent-gold);
+        color: var(--bg-primary);
+        padding: 20px 50px;
+        border: none;
+        border-radius: 15px;
+        font-size: 1.3rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow);
+        font-family: 'Inter', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        display: inline-block;
+        min-width: 300px;
+      }
+
+      .primary-cta:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hover);
+        background: #E8C547;
+      }
+
+      .secondary-cta {
+        color: var(--text-light);
+        text-decoration: underline;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        background: none;
+        font-family: 'Inter', sans-serif;
+      }
+
+      .secondary-cta:hover {
+        color: var(--accent-gold);
+        text-decoration: none;
+      }
+
+      .urgency-note {
+        background: rgba(255, 107, 107, 0.1);
+        border: 1px solid rgba(255, 107, 107, 0.3);
+        border-radius: 10px;
+        padding: 15px 20px;
+        margin-top: 30px;
+        font-size: 0.9rem;
+        color: var(--text-light);
+      }
+
+      /* Footer */
+      footer {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 30px 0;
+        text-align: center;
+        margin-top: 40px;
+      }
+
+      .footer-content {
+        color: var(--text-light);
+        font-size: 0.9rem;
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .upsell-content {
+        animation: fadeInUp 0.8s ease-out;
+      }
+
+      /* Mobile Responsiveness */
+      @media (max-width: 768px) {
+        .container {
+          padding: 0 15px;
+        }
+
+        .upsell-content {
+          padding: 40px 25px;
+          margin: 20px 15px;
+        }
+
+        .product-section {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+
+        .product-details {
+          text-align: center;
+        }
+
+        .product-image {
+          height: 250px;
+        }
+
+        .primary-cta {
+          padding: 18px 40px;
+          font-size: 1.1rem;
+          min-width: 250px;
+        }
+
+        .price {
+          font-size: 2.5rem;
+        }
+
+        .upsell-headline {
+          font-size: 2.2rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .upsell-content {
+          padding: 30px 20px;
+        }
+
+        .product-image {
+          height: 200px;
+        }
+
+        .product-image::before {
+          font-size: 3rem;
+        }
+
+        .product-image::after {
+          font-size: 1rem;
+        }
+
+        .primary-cta {
+          padding: 16px 30px;
+          font-size: 1rem;
+          min-width: 200px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">
+          <img src="https://true-voice.de/wp-content/uploads/2022/11/logo-lizzi-1-e1668504709448.png" alt="True Voice Coaching Logo">
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <div class="upsell-container">
+          <div class="upsell-content">
+            <h1 class="upsell-headline">Take Your Voice & Confidence to the Next Level!</h1>
+            
+            <p class="welcome-message" id="personalizedWelcome">
+              Congratulations! You've taken the first step toward voice transformation.
+            </p>
+
+            <div class="product-section">
+              <div class="product-image"></div>
+              
+              <div class="product-details">
+                <h2 class="product-title">Voice Mastery Complete</h2>
+                <p class="product-description">
+                  The comprehensive 8-week program that transforms ambitious women into magnetic speakers who command attention, close deals, and inspire action with every word.
+                </p>
+                
+                <ul class="features-list">
+                  <li>8 immersive video modules with advanced techniques</li>
+                  <li>Private coaching calls with certified voice experts</li>
+                  <li>Personalized voice assessment and improvement plan</li>
+                  <li>Exclusive networking group for elite female speakers</li>
+                  <li>90-day money-back guarantee</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="price-section">
+              <div class="price-label">Special Launch Price (Today Only)</div>
+              <div class="price">$197</div>
+              <div class="price-note">Regular price: $497 | Save $300 when you act now</div>
+            </div>
+
+            <div class="cta-buttons">
+              <button class="primary-cta" onclick="handleUpgrade()">
+                Yes! Upgrade Me Now
+              </button>
+              
+              <button class="secondary-cta" onclick="handleDecline()">
+                No thanks, I'll start with the free guide
+              </button>
+            </div>
+
+            <div class="urgency-note">
+              ⏰ This exclusive pricing is only available for the next 60 minutes. After that, the price returns to $497.
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <p>&copy; 2025 True Voice Coaching. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Personalize welcome message if we have lead data
+        const leadData = JSON.parse(localStorage.getItem('leadData') || '{}');
+        if (leadData.firstName) {
+          const welcomeElement = document.getElementById('personalizedWelcome');
+          welcomeElement.textContent = `Congratulations ${leadData.firstName}! You've taken the first step toward voice transformation.`;
+        }
+
+        // Add countdown timer
+        let timeLeft = 60 * 60; // 60 minutes in seconds
+        
+        function updateCountdown() {
+          const hours = Math.floor(timeLeft / 3600);
+          const minutes = Math.floor((timeLeft % 3600) / 60);
+          const seconds = timeLeft % 60;
+          
+          const urgencyNote = document.querySelector('.urgency-note');
+          urgencyNote.innerHTML = `⏰ This exclusive pricing expires in ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}. After that, the price returns to $497.`;
+          
+          if (timeLeft > 0) {
+            timeLeft--;
+          } else {
+            // Time's up - could redirect or change pricing
+            urgencyNote.innerHTML = '⏰ Special pricing has expired. Price is now $497.';
+            document.querySelector('.price').textContent = '$497';
+            document.querySelector('.price-note').textContent = 'Regular price';
+          }
+        }
+        
+        // Update countdown every second
+        updateCountdown();
+        const countdownInterval = setInterval(updateCountdown, 1000);
+
+        // Track page view for analytics
+        if (leadData.email) {
+          console.log('Upsell page view tracked for:', leadData.email);
+          // In real implementation, send to analytics service
+        }
+      });
+
+      function handleUpgrade() {
+        const leadData = JSON.parse(localStorage.getItem('leadData') || '{}');
+        
+        // Track upgrade click
+        console.log('Upgrade clicked by:', leadData.email || 'anonymous');
+        
+        // In real implementation, redirect to payment processor
+        alert(`Great choice! Redirecting to secure checkout...\n\nYou're about to transform your voice and confidence forever.`);
+        
+        // Simulate redirect to payment page
+        // window.location.href = 'https://checkout.voiceelevate.com/complete-course';
+      }
+
+      function handleDecline() {
+        const leadData = JSON.parse(localStorage.getItem('leadData') || '{}');
+        
+        // Track decline
+        console.log('Declined upgrade:', leadData.email || 'anonymous');
+        
+        // Redirect to thank you page or back to main site
+        alert(`No problem! Check your email in the next few minutes for your free Voice Confidence Guide.\n\nWe're excited to help you start your transformation journey!`);
+        
+        // In real implementation, redirect to thank you page
+        // window.location.href = '/thank-you';
+      }
+
+      // Track time on page for optimization
+      const startTime = Date.now();
+      window.addEventListener('beforeunload', function() {
+        const timeOnPage = Date.now() - startTime;
+        console.log('Time on upsell page:', Math.round(timeOnPage / 1000), 'seconds');
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transform Your Voice, Command Any Room - Free Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg-primary: #0B3D2E;
+        --accent-gold: #ffc403;
+        --text-white: #FFFFFF;
+        --text-light: rgba(255, 255, 255, 0.9);
+        --shadow: 0 4px 20px rgba(255, 196, 3, 0.2);
+        --shadow-hover: 0 8px 30px rgba(255, 196, 3, 0.3);
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-primary);
+        color: var(--text-white);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        padding: 20px 0;
+        background: linear-gradient(135deg, var(--bg-primary) 0%, rgba(11, 61, 46, 0.95) 100%);
+      }
+
+      .logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: var(--accent-gold);
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .logo img {
+        height: 120px;
+        width: auto;
+        filter: brightness(0) saturate(100%) invert(95%) sepia(94%) saturate(4441%) hue-rotate(354deg) brightness(102%) contrast(101%);
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 60px 0 80px;
+        text-align: center;
+        position: relative;
+      }
+
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, transparent 50%, rgba(212, 175, 55, 0.05) 100%);
+        pointer-events: none;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 700;
+        color: var(--accent-gold);
+        margin-bottom: 20px;
+        line-height: 1.2;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .hero-subtitle {
+        font-size: clamp(1.1rem, 2vw, 1.4rem);
+        color: var(--text-light);
+        margin-bottom: 40px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .banner-graphic {
+        width: 100%;
+        max-width: 800px;
+        height: 120px;
+        margin: 40px auto;
+        background: linear-gradient(90deg, 
+          transparent 0%, 
+          var(--accent-gold) 20%, 
+          var(--accent-gold) 80%, 
+          transparent 100%);
+        border-radius: 60px;
+        position: relative;
+        box-shadow: var(--shadow);
+      }
+
+      .banner-graphic::before {
+        content: '';
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        background: var(--bg-primary);
+        border-radius: 50px;
+        border: 2px solid var(--accent-gold);
+      }
+
+      .banner-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--accent-gold);
+        z-index: 1;
+      }
+
+      /* Opt-in Form */
+      .opt-in-section {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 60px 40px;
+        margin: 40px auto;
+        max-width: 600px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 196, 3, 0.2);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(10px);
+      }
+
+      .form-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        color: var(--accent-gold);
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .opt-in-form {
+        display: grid;
+        gap: 20px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group.full-width {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-size: 0.9rem;
+        color: var(--text-light);
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+
+      input {
+        padding: 15px 20px;
+        border: 2px solid rgba(255, 196, 3, 0.3);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text-white);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(5px);
+      }
+
+      input:focus {
+        outline: none;
+        border-color: var(--accent-gold);
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(255, 196, 3, 0.2);
+      }
+
+      input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .cta-button {
+        background: var(--accent-gold);
+        color: var(--bg-primary);
+        padding: 18px 40px;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow);
+        margin-top: 10px;
+        font-family: 'Inter', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hover);
+        background: #E8C547;
+      }
+
+      .cta-button:active {
+        transform: translateY(-1px);
+      }
+
+      /* Trust Section */
+      .trust-section {
+        padding: 80px 0;
+        text-align: center;
+      }
+
+      .trust-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        color: var(--accent-gold);
+        margin-bottom: 40px;
+      }
+
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-bottom: 60px;
+      }
+
+      .benefit-item {
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 196, 3, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .benefit-item:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 196, 3, 0.4);
+      }
+
+      .benefit-item::before {
+        content: '✨';
+        font-size: 1.5rem;
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      .testimonial {
+        background: rgba(255, 196, 3, 0.1);
+        padding: 40px 30px;
+        border-radius: 20px;
+        border-left: 4px solid var(--accent-gold);
+        max-width: 600px;
+        margin: 0 auto;
+        font-style: italic;
+        position: relative;
+      }
+
+      .testimonial::before {
+        content: '"';
+        font-size: 4rem;
+        color: var(--accent-gold);
+        position: absolute;
+        top: -10px;
+        left: 20px;
+        font-family: 'Playfair Display', serif;
+      }
+
+      .testimonial-text {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+      }
+
+      .testimonial-author {
+        font-weight: 600;
+        color: var(--accent-gold);
+        font-style: normal;
+      }
+
+      /* Footer */
+      footer {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 30px 0;
+        text-align: center;
+        margin-top: 60px;
+      }
+
+      .footer-content {
+        color: var(--text-light);
+        font-size: 0.9rem;
+      }
+
+      /* Loading State */
+      .loading {
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .loading .cta-button {
+        background: #999;
+        cursor: not-allowed;
+      }
+
+      /* Error States */
+      .error {
+        border-color: #ff6b6b !important;
+        background: rgba(255, 107, 107, 0.1) !important;
+      }
+
+      .error-message {
+        color: #ff6b6b;
+        font-size: 0.9rem;
+        margin-top: 5px;
+      }
+
+      /* Mobile Responsiveness */
+      @media (max-width: 768px) {
+        .container {
+          padding: 0 15px;
+        }
+
+        .hero {
+          padding: 40px 0 60px;
+        }
+
+        .banner-graphic {
+          height: 80px;
+          margin: 30px auto;
+        }
+
+        .banner-text {
+          font-size: 1rem;
+        }
+
+        .opt-in-section {
+          margin: 30px 15px;
+          padding: 40px 25px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .benefits-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .trust-section {
+          padding: 60px 0;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1.1rem;
+        }
+
+        .opt-in-section {
+          padding: 30px 20px;
+        }
+
+        .cta-button {
+          padding: 16px 30px;
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">
+          <img src="https://true-voice.de/wp-content/uploads/2022/11/logo-lizzi-1-e1668504709448.png" alt="True Voice Coaching Logo">
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <h1>Say Your Price With Confidence — Without Feeling Salesy</h1>
+            <p class="hero-subtitle">
+              Discover 3 proven strategies to share your price naturally, close with ease, and make premium offers feel normal — all while staying authentic.
+            </p>
+            
+            <div class="banner-graphic">
+              <div class="banner-text">Authentic • Confident • Natural</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="opt-in-section">
+        <div class="container">
+          <h2 class="form-title">Get Your Free Confidence Guide</h2>
+          <form class="opt-in-form" id="optinForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                <div class="error-message" id="firstNameError"></div>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+                <div class="error-message" id="lastNameError"></div>
+              </div>
+            </div>
+            <div class="form-group full-width">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="Enter your best email address" required>
+              <div class="error-message" id="emailError"></div>
+            </div>
+            <button type="submit" class="cta-button" id="submitButton">
+              Get Instant Access
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="trust-section">
+        <div class="container">
+          <h2 class="trust-title">What You'll Discover Inside</h2>
+          <div class="benefits-grid">
+            <div class="benefit-item">
+              <h3>Build Instant Trust</h3>
+              <p>Shift your voice to build instant trust & authority so clients feel confident saying "yes."</p>
+            </div>
+            <div class="benefit-item">
+              <h3>No-Pressure Closing</h3>
+              <p>Use a simple no-pressure close script that feels like a conversation, not a pitch.</p>
+            </div>
+            <div class="benefit-item">
+              <h3>Premium Pricing Mastery</h3>
+              <p>Master phrases that normalize premium prices and make your offers irresistible.</p>
+            </div>
+          </div>
+          
+          <div class="testimonial">
+            <p class="testimonial-text">
+              "I used to stumble over my prices and apologize for them. Now I share my rates with complete confidence and clients respect me for it!"
+            </p>
+            <p class="testimonial-author">— Sarah Martinez, CEO & Business Coach</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <p>&copy; 2025 True Voice Coaching. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('optinForm');
+        const submitButton = document.getElementById('submitButton');
+        
+        // Form validation
+        function validateField(field, errorId, validationFn) {
+          const errorElement = document.getElementById(errorId);
+          const isValid = validationFn(field.value);
+          
+          if (!isValid.valid) {
+            field.classList.add('error');
+            errorElement.textContent = isValid.message;
+            errorElement.style.display = 'block';
+            return false;
+          } else {
+            field.classList.remove('error');
+            errorElement.textContent = '';
+            errorElement.style.display = 'none';
+            return true;
+          }
+        }
+
+        function validateName(value) {
+          if (!value.trim()) {
+            return { valid: false, message: 'This field is required' };
+          }
+          if (value.trim().length < 2) {
+            return { valid: false, message: 'Must be at least 2 characters' };
+          }
+          return { valid: true };
+        }
+
+        function validateEmail(value) {
+          if (!value.trim()) {
+            return { valid: false, message: 'Email is required' };
+          }
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(value)) {
+            return { valid: false, message: 'Please enter a valid email address' };
+          }
+          return { valid: true };
+        }
+
+        // Real-time validation
+        document.getElementById('firstName').addEventListener('blur', function() {
+          validateField(this, 'firstNameError', validateName);
+        });
+
+        document.getElementById('lastName').addEventListener('blur', function() {
+          validateField(this, 'lastNameError', validateName);
+        });
+
+        document.getElementById('email').addEventListener('blur', function() {
+          validateField(this, 'emailError', validateEmail);
+        });
+
+        // Form submission
+        form.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          
+          const firstName = document.getElementById('firstName');
+          const lastName = document.getElementById('lastName');
+          const email = document.getElementById('email');
+          
+          // Validate all fields
+          const isFirstNameValid = validateField(firstName, 'firstNameError', validateName);
+          const isLastNameValid = validateField(lastName, 'lastNameError', validateName);
+          const isEmailValid = validateField(email, 'emailError', validateEmail);
+          
+          if (!isFirstNameValid || !isLastNameValid || !isEmailValid) {
+            return;
+          }
+
+          // Show loading state
+          form.classList.add('loading');
+          submitButton.textContent = 'Processing...';
+          
+          try {
+            // Simulate API call to placeholder endpoint
+            const formData = {
+              firstName: firstName.value.trim(),
+              lastName: lastName.value.trim(),
+              email: email.value.trim(),
+              source: 'voice-coaching-landing',
+              timestamp: new Date().toISOString()
+            };
+
+            // Mock API call - replace with actual endpoint
+            const response = await fetch('/api/lead-capture', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify(formData)
+            });
+
+            // For demo purposes, always succeed after 1 second
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            // Store data in localStorage for demo
+            localStorage.setItem('leadData', JSON.stringify(formData));
+            
+            // Redirect to upsell page
+            window.location.href = '/upsell.html';
+            
+          } catch (error) {
+            console.error('Form submission error:', error);
+            alert('There was an error processing your request. Please try again.');
+          } finally {
+            // Reset loading state
+            form.classList.remove('loading');
+            submitButton.textContent = 'Get Instant Access';
+          }
+        });
+
+        // Smooth scroll for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+              target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+              });
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Master Your Vocal Energy & Premium Pricing Techniques</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg-primary: #0B3D2E;
+        --accent-gold: #ffc403;
+        --text-white: #FFFFFF;
+        --text-light: rgba(255, 255, 255, 0.9);
+        --shadow: 0 4px 20px rgba(255, 196, 3, 0.2);
+        --shadow-hover: 0 8px 30px rgba(255, 196, 3, 0.3);
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-primary);
+        color: var(--text-white);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        padding: 20px 0;
+        background: linear-gradient(135deg, var(--bg-primary) 0%, rgba(11, 61, 46, 0.95) 100%);
+      }
+
+      .logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: var(--accent-gold);
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .logo img {
+        height: 120px;
+        width: auto;
+        filter: brightness(0) saturate(100%) invert(95%) sepia(94%) saturate(4441%) hue-rotate(354deg) brightness(102%) contrast(101%);
+      }
+
+      /* Main Content */
+      .upsell-container {
+        min-height: calc(100vh - 200px);
+        padding: 60px 0;
+      }
+
+      .upsell-content {
+        width: 100%;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 25px;
+        padding: 60px 40px;
+        border: 1px solid rgba(255, 196, 3, 0.2);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(10px);
+        margin-bottom: 40px;
+      }
+
+      .upsell-headline {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.2rem, 4vw, 3.5rem);
+        font-weight: 700;
+        color: var(--accent-gold);
+        margin-bottom: 30px;
+        line-height: 1.2;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .welcome-message {
+        font-size: 1.2rem;
+        color: var(--text-light);
+        margin-bottom: 50px;
+        font-weight: 500;
+      }
+
+      /* Section Styles */
+      .content-section {
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 20px;
+        padding: 40px 30px;
+        margin-bottom: 30px;
+        border: 1px solid rgba(255, 196, 3, 0.15);
+        text-align: left;
+      }
+
+      .section-number {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        color: var(--accent-gold);
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+
+      .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        color: var(--accent-gold);
+        margin-bottom: 20px;
+        font-weight: 600;
+      }
+
+      .section-content {
+        color: var(--text-light);
+        line-height: 1.7;
+      }
+
+      .highlight-quote {
+        background: rgba(255, 196, 3, 0.1);
+        border-left: 4px solid var(--accent-gold);
+        padding: 20px 25px;
+        margin: 25px 0;
+        border-radius: 8px;
+        font-style: italic;
+        font-size: 1.1rem;
+        color: var(--text-white);
+      }
+
+      .technique-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+
+      .technique-list li {
+        padding: 12px 0;
+        display: flex;
+        align-items: flex-start;
+        font-size: 1rem;
+        border-bottom: 1px solid rgba(255, 196, 3, 0.1);
+      }
+
+      .technique-list li:last-child {
+        border-bottom: none;
+      }
+
+      .technique-list li::before {
+        content: '✓';
+        color: var(--accent-gold);
+        font-weight: bold;
+        margin-right: 15px;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+      }
+
+      .price-reveal-box {
+        background: rgba(255, 196, 3, 0.08);
+        border: 2px solid rgba(255, 196, 3, 0.25);
+        border-radius: 15px;
+        padding: 25px;
+        margin: 25px 0;
+      }
+
+      .phrase-title {
+        font-family: 'Playfair Display', serif;
+        color: var(--accent-gold);
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      .sample-phrase {
+        background: rgba(0, 0, 0, 0.2);
+        padding: 15px 20px;
+        border-radius: 10px;
+        font-style: italic;
+        margin: 10px 0;
+        border-left: 3px solid var(--accent-gold);
+      }
+
+      /* Product Section */
+      .product-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+        margin: 50px 0;
+        text-align: left;
+      }
+
+      .product-image {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, 
+          rgba(255, 196, 3, 0.2) 0%, 
+          rgba(255, 196, 3, 0.1) 50%, 
+          rgba(255, 196, 3, 0.2) 100%);
+        border-radius: 20px;
+        border: 2px solid rgba(255, 196, 3, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .product-image::before {
+        content: '🎯';
+        font-size: 4rem;
+        opacity: 0.6;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .product-image::after {
+        content: 'Vocal Mastery Pro System';
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        color: var(--accent-gold);
+        font-weight: 600;
+      }
+
+      .product-details {
+        text-align: left;
+      }
+
+      .product-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        color: var(--accent-gold);
+        margin-bottom: 20px;
+        font-weight: 600;
+      }
+
+      .product-description {
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+        line-height: 1.7;
+      }
+
+      .features-list {
+        list-style: none;
+        margin-bottom: 30px;
+      }
+
+      .features-list li {
+        padding: 8px 0;
+        display: flex;
+        align-items: center;
+        font-size: 1rem;
+      }
+
+      .features-list li::before {
+        content: '✅';
+        margin-right: 12px;
+        font-size: 1.1rem;
+      }
+
+      .price-section {
+        background: rgba(255, 196, 3, 0.1);
+        padding: 30px;
+        border-radius: 15px;
+        margin: 40px 0;
+        border: 1px solid rgba(255, 196, 3, 0.3);
+        text-align: center;
+      }
+
+      .price-label {
+        font-size: 1rem;
+        color: var(--text-light);
+        margin-bottom: 10px;
+      }
+
+      .price {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--accent-gold);
+        margin-bottom: 10px;
+      }
+
+      .price-note {
+        font-size: 0.9rem;
+        color: var(--text-light);
+        font-style: italic;
+      }
+
+      .cta-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+        margin-top: 40px;
+      }
+
+      .primary-cta {
+        background: var(--accent-gold);
+        color: var(--bg-primary);
+        padding: 20px 50px;
+        border: none;
+        border-radius: 15px;
+        font-size: 1.3rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow);
+        font-family: 'Inter', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        display: inline-block;
+        min-width: 300px;
+      }
+
+      .primary-cta:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hover);
+        background: #E8C547;
+      }
+
+      .secondary-cta {
+        color: var(--text-light);
+        text-decoration: underline;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        background: none;
+        font-family: 'Inter', sans-serif;
+      }
+
+      .secondary-cta:hover {
+        color: var(--accent-gold);
+        text-decoration: none;
+      }
+
+      .urgency-note {
+        background: rgba(255, 107, 107, 0.1);
+        border: 1px solid rgba(255, 107, 107, 0.3);
+        border-radius: 10px;
+        padding: 15px 20px;
+        margin-top: 30px;
+        font-size: 0.9rem;
+        color: var(--text-light);
+        text-align: center;
+      }
+
+      /* Footer */
+      footer {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 30px 0;
+        text-align: center;
+        margin-top: 40px;
+      }
+
+      .footer-content {
+        color: var(--text-light);
+        font-size: 0.9rem;
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .content-section {
+        animation: fadeInUp 0.6s ease-out;
+      }
+
+      .content-section:nth-child(even) {
+        animation-delay: 0.1s;
+      }
+
+      .content-section:nth-child(odd) {
+        animation-delay: 0.2s;
+      }
+
+      /* Mobile Responsiveness */
+      @media (max-width: 768px) {
+        .container {
+          padding: 0 15px;
+        }
+
+        .upsell-content {
+          padding: 40px 25px;
+          margin: 20px 15px;
+        }
+
+        .content-section {
+          padding: 30px 20px;
+          margin-bottom: 25px;
+        }
+
+        .product-section {
+          grid-template-columns: 1fr;
+          gap: 30px;
+          text-align: center;
+        }
+
+        .product-details {
+          text-align: center;
+        }
+
+        .product-image {
+          height: 250px;
+        }
+
+        .primary-cta {
+          padding: 18px 40px;
+          font-size: 1.1rem;
+          min-width: 250px;
+        }
+
+        .price {
+          font-size: 2.5rem;
+        }
+
+        .upsell-headline {
+          font-size: 2.2rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .upsell-content {
+          padding: 30px 20px;
+        }
+
+        .content-section {
+          padding: 25px 15px;
+        }
+
+        .product-image {
+          height: 200px;
+        }
+
+        .product-image::before {
+          font-size: 3rem;
+        }
+
+        .product-image::after {
+          font-size: 1rem;
+        }
+
+        .primary-cta {
+          padding: 16px 30px;
+          font-size: 1rem;
+          min-width: 200px;
+        }
+
+        .section-title {
+          font-size: 1.5rem;
+        }
+
+        .sample-phrase {
+          padding: 12px 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">
+          <img src="https://true-voice.de/wp-content/uploads/2022/11/logo-lizzi-1-e1668504709448.png" alt="True Voice Coaching Logo">
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <div class="upsell-container">
+          <div class="upsell-content">
+            <h1 class="upsell-headline">Master Your Vocal Energy & Premium Pricing!</h1>
+            
+            <p class="welcome-message" id="personalizedWelcome">
+              Ready to transform how clients respond to your voice and pricing?
+            </p>
+
+            <div class="content-section">
+              <div class="section-number">Section 2</div>
+              <h2 class="section-title">Pacing Power</h2>
+              <div class="section-content">
+                <p>Strategic pacing controls the emotional journey of your conversation. Fast pacing creates excitement, slow pacing builds trust and authority.</p>
+                
+                <div class="highlight-quote">
+                  "Master your pacing, and you master the emotional temperature of every sales conversation."
+                </div>
+
+                <ul class="technique-list">
+                  <li>The 3-2-1 Pause Technique for price reveals</li>
+                  <li>Speed variation patterns that build anticipation</li>
+                  <li>Silence strategies that make clients lean in</li>
+                  <li>Rhythm techniques that hypnotically guide decisions</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="content-section">
+              <div class="section-number">Section 3</div>
+              <h2 class="section-title">Vocal Energy Behind Premium Pricing</h2>
+              <div class="section-content">
+                <div class="highlight-quote">
+                  "People feel your energy more than they analyze your words. When you own your price vocally, they feel safe investing."
+                </div>
+                
+                <p>Your vocal energy is the invisible force that either justifies your premium pricing or undermines it completely. Learn the exact energy patterns that make high prices feel natural.</p>
+
+                <ul class="technique-list">
+                  <li>The Confidence Frequency: vocal patterns that radiate certainty</li>
+                  <li>Energy matching techniques for different client types</li>
+                  <li>Grounding exercises that eliminate pricing anxiety</li>
+                  <li>Power positioning through vocal presence</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="content-section">
+              <div class="section-number">Section 4</div>
+              <h2 class="section-title">Voice-Led Closing Techniques</h2>
+              <div class="section-content">
+                <p>Transform your closing conversations with proven vocal strategies and ready-to-use scripts.</p>
+
+                <div class="price-reveal-box">
+                  <div class="phrase-title">Price Reveal Phrases for Easy Practice:</div>
+                  
+                  <div class="sample-phrase">
+                    "The investment for this transformation is..."
+                  </div>
+                  
+                  <div class="sample-phrase">
+                    "When you're ready to commit to this level of growth, the investment is..."
+                  </div>
+                  
+                  <div class="sample-phrase">
+                    "For clients who are serious about results, the program is..."
+                  </div>
+                </div>
+
+                <div class="price-reveal-box">
+                  <div class="phrase-title">Objection Turnaround Scripts for Plug-and-Play Situations:</div>
+                  
+                  <div class="sample-phrase">
+                    "I understand this feels like a big decision. That's exactly why I know you're the right person for this program."
+                  </div>
+                  
+                  <div class="sample-phrase">
+                    "When you say it's expensive, what I hear is that you recognize the value. Let me show you why this investment pays for itself."
+                  </div>
+                </div>
+
+                <ul class="technique-list">
+                  <li>The Permission Close: making "yes" feel inevitable</li>
+                  <li>Assumptive language patterns that bypass resistance</li>
+                  <li>Energy escalation techniques for decision moments</li>
+                  <li>Voice-based objection handling that feels natural</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="product-section">
+              <div class="product-image"></div>
+              
+              <div class="product-details">
+                <h2 class="product-title">Vocal Mastery Pro System</h2>
+                <p class="product-description">
+                  The complete voice transformation system that gives you bulletproof confidence in every pricing conversation and sales interaction.
+                </p>
+                
+                <ul class="features-list">
+                  <li>12 comprehensive modules with advanced vocal techniques</li>
+                  <li>Live practice sessions with certified voice coaches</li>
+                  <li>Personal vocal assessment and custom improvement plan</li>
+                  <li>Script library with 50+ proven closing phrases</li>
+                  <li>Private mastermind group for ongoing support</li>
+                  <li>Lifetime access with quarterly updates</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="price-section">
+              <div class="price-label">Complete Vocal Mastery System</div>
+              <div class="price">$297</div>
+              <div class="price-note">Regular price: $697 | Save $400 when you upgrade today</div>
+            </div>
+
+            <div class="cta-buttons">
+              <button class="primary-cta" onclick="handleUpgrade()">
+                Yes! Transform My Voice Now
+              </button>
+              
+              <button class="secondary-cta" onclick="handleDecline()">
+                No thanks, I'll start with the free guide
+              </button>
+            </div>
+
+            <div class="urgency-note">
+              ⏰ This special pricing expires in 90 minutes. After that, the price returns to $697.
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <p>&copy; 2025 True Voice Coaching. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Personalize welcome message if we have lead data
+        const leadData = JSON.parse(localStorage.getItem('toneLeadData') || '{}');
+        if (leadData.firstName) {
+          const welcomeElement = document.getElementById('personalizedWelcome');
+          welcomeElement.textContent = `Ready to transform how clients respond to your voice and pricing, ${leadData.firstName}?`;
+        }
+
+        // Add countdown timer
+        let timeLeft = 90 * 60; // 90 minutes in seconds
+        
+        function updateCountdown() {
+          const hours = Math.floor(timeLeft / 3600);
+          const minutes = Math.floor((timeLeft % 3600) / 60);
+          const seconds = timeLeft % 60;
+          
+          const urgencyNote = document.querySelector('.urgency-note');
+          urgencyNote.innerHTML = `⏰ This special pricing expires in ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}. After that, the price returns to $697.`;
+          
+          if (timeLeft > 0) {
+            timeLeft--;
+          } else {
+            // Time's up - could redirect or change pricing
+            urgencyNote.innerHTML = '⏰ Special pricing has expired. Price is now $697.';
+            document.querySelector('.price').textContent = '$697';
+            document.querySelector('.price-note').textContent = 'Regular price';
+          }
+        }
+        
+        // Update countdown every second
+        updateCountdown();
+        const countdownInterval = setInterval(updateCountdown, 1000);
+
+        // Track page view for analytics
+        if (leadData.email) {
+          console.log('Tone upsell page view tracked for:', leadData.email);
+          // In real implementation, send to analytics service
+        }
+      });
+
+      function handleUpgrade() {
+        const leadData = JSON.parse(localStorage.getItem('toneLeadData') || '{}');
+        
+        // Track upgrade click
+        console.log('Tone mastery upgrade clicked by:', leadData.email || 'anonymous');
+        
+        // In real implementation, redirect to payment processor
+        alert(`Excellent choice! Redirecting to secure checkout...\n\nYou're about to master the vocal techniques that transform pricing conversations forever.`);
+        
+        // Simulate redirect to payment page
+        // window.location.href = 'https://checkout.truevoice.com/vocal-mastery-pro';
+      }
+
+      function handleDecline() {
+        const leadData = JSON.parse(localStorage.getItem('toneLeadData') || '{}');
+        
+        // Track decline
+        console.log('Declined tone mastery upgrade:', leadData.email || 'anonymous');
+        
+        // Redirect to thank you page or back to main site
+        alert(`No problem! Check your email in the next few minutes for your free Vocal Mastery Guide.\n\nStart practicing these techniques right away!`);
+        
+        // In real implementation, redirect to thank you page
+        // window.location.href = '/thank-you-tone';
+      }
+
+      // Track time on page for optimization
+      const startTime = Date.now();
+      window.addEventListener('beforeunload', function() {
+        const timeOnPage = Date.now() - startTime;
+        console.log('Time on tone upsell page:', Math.round(timeOnPage / 1000), 'seconds');
+      });
+    </script>
+  </body>
+</html>
